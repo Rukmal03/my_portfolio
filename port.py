@@ -268,7 +268,7 @@ st.markdown("""
 # ----------------- TOP NAVIGATION BAR -----------------
 page = st.radio(
     "Navigation",
-    [" 🏠︎ Home", " 📽 What IF", " ☣︎ Game Plays", " ✉ Contact Details"],
+    [" 🏠︎ Home", " 📽 What IF", " ☣︎ Game Plays", " ✉ Contact Details", "🗁 Others"],
     horizontal=True,
     label_visibility="collapsed"
 )
@@ -323,6 +323,7 @@ if page.endswith("Home"):
             """,
             unsafe_allow_html=True
         )
+
 
 elif page.endswith("What IF"):
     st.title("What IF")
@@ -417,3 +418,21 @@ elif page.endswith("Contact Details"):
     </div>
     """
     st.components.v1.html(contact_form_html, height=380, scrolling=False)
+
+elif page.endswith("Others"):
+    st.title("Others")
+    st.write("Download my CV below.")
+
+    cv_path = "Rukmal_Manoj_CV.pdf"
+    if os.path.exists(cv_path):
+        with open(cv_path, "rb") as cv_file:
+            st.download_button(
+                label="📄 Download CV (PDF)",
+                data=cv_file.read(),
+                file_name="Rukmal_Manoj_CV.pdf",
+                mime="application/pdf",
+            )
+    else:
+        st.info(
+            "💡 Place `Rukmal_Manoj_CV.pdf` in your project directory to enable the download button."
+        )
