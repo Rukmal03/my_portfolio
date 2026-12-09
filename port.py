@@ -270,7 +270,7 @@ st.markdown("""
 # ----------------- TOP NAVIGATION BAR -----------------
 page = st.radio(
     "Navigation",
-    [" 🏠︎ Home", " 📽 What IF", " ☣︎ Game Plays", " ✉ Contact Details", "🗁 Others"],
+    [" 🏠︎ Home", " ✉ Contact Details", "🗁 Others", " 📽 What IF"],
     horizontal=True,
     label_visibility="collapsed"
 )
@@ -327,56 +327,70 @@ if page.endswith("Home"):
         )
 
 
-elif page.endswith("What IF"):
-    st.title("What IF")
+elif page.endswith("Contact Details"):
+    st.title("Contact Details")
 
-    # Animated Homies Greeting
-    st.markdown(
-        """
-        <div style="font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
-            <span>Welcome Homies...</span>
-            <span style="display: inline-flex; align-items: center;">
-                <span class="homie-symbol h1">𐦂</span>
-                <span class="homie-symbol h2">𖨆</span>
-                <span class="homie-symbol h3">𐀪</span>
-                <span class="homie-symbol h4">𖠋</span>
-                <span class="homie-symbol h4">👽</span>
-            </span>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.markdown("### Featured Projects ↻ ◁ || ▷ ↺ ⩇⩇:⩇⩇")
-    st.info("Portfolio showcase pending.")
-
-elif page.endswith("Game Plays"):
-    # Animated Title with Playstation Icons
-    st.markdown(
-        """
-        <h1 style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
-            <span>Game Plays</span>
-            <span style="display: inline-flex; align-items: center; gap: 4px;">
-                <span class="ps-symbol ps-triangle">△</span>
-                <span class="ps-symbol ps-circle">○</span>
-                <span class="ps-symbol ps-cross">⛌</span>
-                <span class="ps-symbol ps-square">□</span>
-            </span>
-        </h1>
-        """,
-        unsafe_allow_html=True
-    )
-    st.write("Game Plays By **@lbedo**.")
-
-    col1, col2 = st.columns(2)
-    with col1:
-        st.subheader("Ghost Of Tsushima")
-        st.video("https://youtu.be/xU6p9t3xV2A")
-    with col2:
-        st.subheader("Call of Duty: WWII")
-        st.video("https://youtu.be/88r7el5zshc")
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.markdown(
+            "📧 **Email**\n\n[rukmalmanoj651@gmail.com](mailto:rukmalmanoj651@gmail.com)")
+    with c2:
+        st.markdown(
+            "🔗 **LinkedIn**\n\n[Connect](https://www.linkedin.com/in/rukmal-manoj-1a47a7376)")
+    with c3:
+        st.markdown(
+            "🐙 **GitHub**\n\n[Repositories](https://github.com/Rukmal03)")
 
     st.write("---")
+    st.subheader("Send a Message")
+
+    WEB3FORMS_ACCESS_KEY = "af82c152-73aa-42f8-8d53-53e162073c10"
+
+    contact_form_html = f"""
+    <div style="width: 100%; box-sizing: border-box;">
+        <form action="https://api.web3forms.com/submit" method="POST" style="background-color: rgba(255,255,255,0.7); padding: 15px; border-radius: 8px; border: 1px solid #999999;">
+            <input type="hidden" name="access_key" value="{WEB3FORMS_ACCESS_KEY}">
+
+            <div style="margin-bottom: 12px;">
+                <label style="font-weight: 600; font-size: 0.9rem; font-family: sans-serif; color: #111111;">Name</label><br>
+                <input type="text" name="name" required style="width: 100%; padding: 8px; border: 1px solid #777777; background: #ffffff; color: #000000; border-radius: 4px; box-sizing: border-box;">
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label style="font-weight: 600; font-size: 0.9rem; font-family: sans-serif; color: #111111;">Email Address</label><br>
+                <input type="email" name="email" required style="width: 100%; padding: 8px; border: 1px solid #777777; background: #ffffff; color: #000000; border-radius: 4px; box-sizing: border-box;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: 600; font-size: 0.9rem; font-family: sans-serif; color: #111111;">Message</label><br>
+                <textarea name="message" rows="4" required style="width: 100%; padding: 8px; border: 1px solid #777777; background: #ffffff; color: #000000; border-radius: 4px; resize: vertical; box-sizing: border-box;"></textarea>
+            </div>
+
+            <button type="submit" style="background-color: #111111; color: white; padding: 10px 20px; border: none; cursor: pointer; font-weight: bold; width: 100%; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px;">
+                Send Message
+            </button>
+        </form>
+    </div>
+    """
+    st.components.v1.html(contact_form_html, height=380, scrolling=False)
+
+elif page.endswith("Others"):
+    st.title("Others")
+    st.write("Download my CV below.")
+
+    cv_path = "Rukmal_Manoj_CV.pdf"
+    if os.path.exists(cv_path):
+        with open(cv_path, "rb") as cv_file:
+            st.download_button(
+                label="📄 Download CV (PDF)",
+                data=cv_file.read(),
+                file_name="Rukmal_Manoj_CV.pdf",
+                mime="application/pdf",
+            )
+    else:
+        st.info(
+            "💡 Place `Rukmal_Manoj_CV.pdf` in your project directory to enable the download button."
+        )
+
+        st.write("---")
     st.subheader("")
     st.caption(
         "Press Space / Up / Tap to jump, Down to duck, and avoid the obstacles!")
@@ -744,68 +758,28 @@ elif page.endswith("Game Plays"):
     st.components.v1.html(dino_game_html, height=295, scrolling=False)
 
 
-elif page.endswith("Contact Details"):
-    st.title("Contact Details")
+elif page.endswith("What IF"):
+    st.title("What IF")
 
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.markdown(
-            "📧 **Email**\n\n[rukmalmanoj651@gmail.com](mailto:rukmalmanoj651@gmail.com)")
-    with c2:
-        st.markdown(
-            "🔗 **LinkedIn**\n\n[Connect](https://www.linkedin.com/in/rukmal-manoj-1a47a7376)")
-    with c3:
-        st.markdown(
-            "🐙 **GitHub**\n\n[Repositories](https://github.com/Rukmal03)")
+    # Animated Homies Greeting
+    st.markdown(
+        """
+        <div style="font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+            <span>Welcome Homies...</span>
+            <span style="display: inline-flex; align-items: center;">
+                <span class="homie-symbol h1">𐦂</span>
+                <span class="homie-symbol h2">𖨆</span>
+                <span class="homie-symbol h3">𐀪</span>
+                <span class="homie-symbol h4">𖠋</span>
+                <span class="homie-symbol h4">👽</span>
+            </span>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-    st.write("---")
-    st.subheader("Send a Message")
-
-    WEB3FORMS_ACCESS_KEY = "af82c152-73aa-42f8-8d53-53e162073c10"
-
-    contact_form_html = f"""
-    <div style="width: 100%; box-sizing: border-box;">
-        <form action="https://api.web3forms.com/submit" method="POST" style="background-color: rgba(255,255,255,0.7); padding: 15px; border-radius: 8px; border: 1px solid #999999;">
-            <input type="hidden" name="access_key" value="{WEB3FORMS_ACCESS_KEY}">
-
-            <div style="margin-bottom: 12px;">
-                <label style="font-weight: 600; font-size: 0.9rem; font-family: sans-serif; color: #111111;">Name</label><br>
-                <input type="text" name="name" required style="width: 100%; padding: 8px; border: 1px solid #777777; background: #ffffff; color: #000000; border-radius: 4px; box-sizing: border-box;">
-            </div>
-            <div style="margin-bottom: 12px;">
-                <label style="font-weight: 600; font-size: 0.9rem; font-family: sans-serif; color: #111111;">Email Address</label><br>
-                <input type="email" name="email" required style="width: 100%; padding: 8px; border: 1px solid #777777; background: #ffffff; color: #000000; border-radius: 4px; box-sizing: border-box;">
-            </div>
-            <div style="margin-bottom: 15px;">
-                <label style="font-weight: 600; font-size: 0.9rem; font-family: sans-serif; color: #111111;">Message</label><br>
-                <textarea name="message" rows="4" required style="width: 100%; padding: 8px; border: 1px solid #777777; background: #ffffff; color: #000000; border-radius: 4px; resize: vertical; box-sizing: border-box;"></textarea>
-            </div>
-
-            <button type="submit" style="background-color: #111111; color: white; padding: 10px 20px; border: none; cursor: pointer; font-weight: bold; width: 100%; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px;">
-                Send Message
-            </button>
-        </form>
-    </div>
-    """
-    st.components.v1.html(contact_form_html, height=380, scrolling=False)
-
-elif page.endswith("Others"):
-    st.title("Others")
-    st.write("Download my CV below.")
-
-    cv_path = "Rukmal_Manoj_CV.pdf"
-    if os.path.exists(cv_path):
-        with open(cv_path, "rb") as cv_file:
-            st.download_button(
-                label="📄 Download CV (PDF)",
-                data=cv_file.read(),
-                file_name="Rukmal_Manoj_CV.pdf",
-                mime="application/pdf",
-            )
-    else:
-        st.info(
-            "💡 Place `Rukmal_Manoj_CV.pdf` in your project directory to enable the download button."
-        )
+    st.markdown("### Featured Projects ↻ ◁ || ▷ ↺ ⩇⩇:⩇⩇")
+    st.info("Portfolio showcase pending.")
 
 
 st.markdown(
