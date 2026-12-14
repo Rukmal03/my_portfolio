@@ -270,7 +270,7 @@ st.markdown("""
 # ----------------- TOP NAVIGATION BAR -----------------
 page = st.radio(
     "Navigation",
-    [" 🏠︎ Home", " ✉ Contact Details", "🗁 Others", " 📽 What IF"],
+    [" 🏠︎ Home", " ✉ Contact Details", "🗁 Others", " 📽 Projects"],
     horizontal=True,
     label_visibility="collapsed"
 )
@@ -758,8 +758,8 @@ elif page.endswith("Others"):
     st.components.v1.html(dino_game_html, height=295, scrolling=False)
 
 
-elif page.endswith("What IF"):
-    st.title("What IF")
+elif page.endswith("📽 Projects"):
+    st.title("Projects")
 
     # Animated Homies Greeting
     st.markdown(
